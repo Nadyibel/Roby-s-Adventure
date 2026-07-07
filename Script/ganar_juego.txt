@@ -1,0 +1,21 @@
+import bge
+
+def main():
+    cont = bge.logic.getCurrentController()
+    scene = bge.logic.getCurrentScene()
+    
+    sensor = cont.sensors["Collision"]
+    mensaje_obj = scene.objects["Text_mensaje"]
+    
+    if sensor.positive:
+        jugador = scene.objects["Player"]
+        
+        if jugador["monedas"] >= 4:
+            scene.replace("Victoria")
+        else:
+            faltan = 4 - jugador["monedas"]
+            mensaje_obj.blenderObject.data.body = f"Te faltan {faltan} monedas para ganar"
+    else:
+        mensaje_obj.blenderObject.data.body = ""
+
+main()

@@ -1,0 +1,35 @@
+port bge
+
+def main():
+    cont = bge.logic.getCurrentController()
+    own = cont.owner
+    scene = bge.logic.getCurrentScene()
+    
+    sensor = cont.sensors["Collision.001"]
+    sonido = cont.actuators["Sound"]
+    
+    print("Sensor positive:", sensor.positive, "| Recogida:", own.get("recogida", False))
+    
+    if own.get("recogida", False):
+        own["timer"] += 1
+        if own["timer"] >= 30:
+            own.endObject()
+        return
+    
+    if sensor.positive:
+        print("¡COLISION DETECTADA!")
+        jugador = scene.objects["Player"]
+        jugador["monedas"] += 1
+        
+        texto_obj = scene.objects["Text_Contador"]
+        total = 4
+        monedas = jugador["monedas"]
+        texto_obj.blenderObject.data.body = f"{monedas} de {total} monedas"
+        
+        cont.activate(sonido)
+        own.setVisible(False, True)
+        own.suspendPhysics()
+        own["recogida"] = True
+        own["timer"] = 0
+
+main()

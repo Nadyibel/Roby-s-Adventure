@@ -1,0 +1,15 @@
+import bge
+def main():
+    cont = bge.logic.getCurrentController()
+    own = cont.owner
+    scene = bge.logic.getCurrentScene()
+    
+    jugador = scene.objects["Player"]
+    total = 4
+    tomadas = jugador["monedas"]
+    
+    print("HUD leyendo monedas =", tomadas)
+    
+    own.blenderObject.data.body = f"{tomadas} de {total} tomadas"
+
+main()
